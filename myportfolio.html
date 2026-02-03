@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rutul Shrivastav | Graphic Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'design-black': '#0A0A0A',
+                        'design-dark': '#121212',
+                        'design-gold': '#D4AF37',
+                        'design-gold-light': '#F4E4C1',
+                        'design-pink': '#E06C9F',
+                        'design-pink-soft': '#F4C2C2',
+                        'design-gray': '#1F1F1F'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .magnetic-btn { transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #D4AF37 0%, #E06C9F 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .portfolio-overlay {
+            background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+        }
+
+        .animated-underline { position: relative; }
+        .animated-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #D4AF37, #E06C9F);
+            transition: width 0.3s ease;
+        }
+        .animated-underline:hover::after { width: 100%; }
+
+        .work-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="bg-design-black text-white font-body overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-6 px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="font-display text-2xl font-bold tracking-tight">
+                <span class="text-design-gold">R</span>utul
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wider">
+                <a href="#about" class="animated-underline hover:text-design-gold transition-colors">ABOUT</a>
+                <a href="#services" class="animated-underline hover:text-design-gold transition-colors">SERVICES</a>
+                <a href="#work" class="animated-underline hover:text-design-gold transition-colors">WORK</a>
+                <a href="#pricing" class="animated-underline hover:text-design-gold transition-colors">PRICING</a>
+                <a href="#contact" class="px-6 py-2 border border-design-gold text-design-gold hover:bg-design-gold hover:text-black transition-all duration-300">CONTACT</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-design-gold">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-design-black z-40 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8 text-2xl font-display">
+            <a href="#about" class="mobile-link hover:text-design-pink">About</a>
+            <a href="#services" class="mobile-link hover:text-design-pink">Services</a>
+            <a href="#work" class="mobile-link hover:text-design-pink">Work</a>
+            <a href="#pricing" class="mobile-link hover:text-design-pink">Pricing</a>
+            <a href="#contact" class="mobile-link text-design-gold">Contact</a>
+        </div>
+        <button id="close-menu" class="absolute top-6 right-8 text-design-gold">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-design-pink rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-design-gold rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-8 text-center">
+            <div class="reveal">
+                <p class="text-design-gold text-sm tracking-[0.3em] uppercase mb-6 font-medium">Portfolio 2025</p>
+            </div>
+            <h1 class="reveal font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
+                Design that<br>
+                <span class="gradient-text italic">speaks</span> before<br>
+                you do.
+            </h1>
+            <p class="reveal text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+                I create bold, intentional graphic design that helps brands look confident, credible, and unforgettable.
+            </p>
+            <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#work" class="magnetic-btn group relative px-8 py-4 bg-design-gold text-black font-semibold rounded-none overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        👉 View My Work
+                        <i data-lucide="arrow-right" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                    </span>
+                    <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                </a>
+                <a href="#contact" class="magnetic-btn px-8 py-4 border border-design-pink text-design-pink hover:bg-design-pink hover:text-white transition-all duration-300 font-semibold">
+                    👉 Hire Me
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-6 h-6 text-design-gold"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32 bg-design-dark">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-design-pink text-sm tracking-[0.3em] uppercase font-medium">✨ About Me</span>
+                    <h2 class="font-display text-4xl md:text-5xl mt-4 mb-8 leading-tight">
+                        Hi, I'm <span class="text-design-gold">Rutul</span>, a graphic designer passionate about turning ideas into visuals that feel effortless yet powerful.
+                    </h2>
+                    <div class="space-y-6 text-gray-400 text-lg leading-relaxed">
+                        <p>
+                            I believe good design isn't loud—it's clear, strategic, and emotionally intelligent. From brand identities to packaging and digital creatives, my work focuses on creating designs that don't just look good, but <span class="text-white">work</span>.
+                        </p>
+                        <p>
+                            Every project I take on is treated with care, precision, and a deep understanding of the brand's story. I don't just design visuals—I design first impressions.
+                        </p>
+                    </div>
+                    <div class="mt-8 flex gap-8">
+                        <div>
+                            <span class="font-display text-3xl text-design-gold">5+</span>
+                            <p class="text-sm text-gray-500 mt-1">Years Experience</p>
+                        </div>
+                        <div>
+                            <span class="font-display text-3xl text-design-pink">100+</span>
+                            <p class="text-sm text-gray-500 mt-1">Projects Done</p>
+                        </div>
+                        <div>
+                            <span class="font-display text-3xl text-design-gold">50+</span>
+                            <p class="text-sm text-gray-500 mt-1">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal relative">
+                    <div class="aspect-[4/5] bg-gradient-to-br from-design-gray to-black p-1">
+                        <div class="w-full h-full bg-design-gray flex items-center justify-center relative overflow-hidden group">
+                            <div class="absolute inset-0 bg-gradient-to-br from-design-gold/20 to-design-pink/20"></div>
+                            <i data-lucide="palette" class="w-32 h-32 text-design-gold/50 group-hover:scale-110 transition-transform duration-500"></i>
+                            <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black to-transparent">
+                                <p class="font-display text-2xl text-white">Rutul Shrivastav</p>
+                                <p class="text-design-gold text-sm">Visual Designer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-24 h-24 border-t-2 border-r-2 border-design-pink"></div>
+                    <div class="absolute -bottom-4 -left-4 w-24 h-24 border-b-2 border-l-2 border-design-gold"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 lg:py-32 bg-design-black">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="text-design-gold text-sm tracking-[0.3em] uppercase font-medium">🎨 Services</span>
+                <h2 class="font-display text-4xl md:text-5xl mt-4 mb-6">What I Do Best</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-design-gold to-design-pink mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal group p-8 bg-design-dark border border-gray-800 hover:border-design-gold/50 hover-lift">
+                    <div class="w-14 h-14 bg-design-gold/10 rounded-none flex items-center justify-center mb-6 group-hover:bg-design-gold/20 transition-colors">
+                        <i data-lucide="crown" class="w-7 h-7 text-design-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 text-white">Brand Identity Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Logos, color systems, typography, and brand guidelines that define how your brand is seen and remembered.</p>
+                </div>
+
+                <div class="reveal group p-8 bg-design-dark border border-gray-800 hover:border-design-pink/50 hover-lift">
+                    <div class="w-14 h-14 bg-design-pink/10 rounded-none flex items-center justify-center mb-6 group-hover:bg-design-pink/20 transition-colors">
+                        <i data-lucide="hexagon" class="w-7 h-7 text-design-pink"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 text-white">Logo Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Minimal, modern, and meaningful logos designed to stand the test of time.</p>
+                </div>
+
+                <div class="reveal group p-8 bg-design-dark border border-gray-800 hover:border-design-gold/50 hover-lift">
+                    <div class="w-14 h-14 bg-design-gold/10 rounded-none flex items-center justify-center mb-6 group-hover:bg-design-gold/20 transition-colors">
+                        <i data-lucide="package" class="w-7 h-7 text-design-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 text-white">Packaging Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Attractive, functional packaging that connects with customers at first glance.</p>
+                </div>
+
+                <div class="reveal group p-8 bg-design-dark border border-gray-800 hover:border-design-pink/50 hover-lift">
+                    <div class="w-14 h-14 bg-design-pink/10 rounded-none flex items-center justify-center mb-6 group-hover:bg-design-pink/20 transition-colors">
+                        <i data-lucide="megaphone" class="w-7 h-7 text-design-pink"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 text-white">Marketing & Promotional</h3>
+                    <p class="text-gray-400 leading-relaxed">Banners, posters, social media creatives, and ads designed to grab attention and convert.</p>
+                </div>
+
+                <div class="reveal group p-8 bg-design-dark border border-gray-800 hover:border-design-gold/50 hover-lift">
+                    <div class="w-14 h-14 bg-design-gold/10 rounded-none flex items-center justify-center mb-6 group-hover:bg-design-gold/20 transition-colors">
+                        <i data-lucide="printer" class="w-7 h-7 text-design-gold"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-4 text-white">Print Design</h3>
+                    <p class="text-gray-400 leading-relaxed">Visiting cards, brochures, flyers, and stationery with a premium finish.</p>
+                </div>
+
+                <div class="reveal p-8 bg-gradient-to-br from-design-gold to-design-pink text-black flex flex-col justify-center items-center text-center hover-lift">
+                    <i data-lucide="sparkles" class="w-10 h-10 mb-4"></i>
+                    <h3 class="font-display text-2xl mb-2">Custom Project?</h3>
+                    <p class="text-sm mb-6 opacity-90">Have something unique in mind? Let's discuss.</p>
+                    <a href="#contact" class="px-6 py-2 bg-black text-white font-semibold hover:bg-gray-900 transition-colors">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section id="work" class="py-24 lg:py-32 bg-design-dark">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 reveal">
+                <div>
+                    <span class="text-design-pink text-sm tracking-[0.3em] uppercase font-medium">💼 Featured Work</span>
+                    <h2 class="font-display text-4xl md:text-5xl mt-4 leading-tight">Selected Projects</h2>
+                </div>
+                <p class="text-gray-400 max-w-md mt-4 md:mt-0">
+                    Each project is crafted with intention—balancing creativity with clarity.
+                </p>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+
+                <!-- Project 1: Milky Melt -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/milkymelt09.jpeg" alt="Milky Melt Chocolate Packaging" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Packaging Design</span>
+                        <h3 class="font-display text-2xl text-white">Milky Melt Bar</h3>
+                        <p class="text-gray-300 text-sm mt-2">Premium milk chocolate packaging with marble gold accents</p>
+                    </div>
+                </div>
+
+                <!-- Project 2: Auri Rose -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/lkj.png" alt="Auri Rose Luxury Skincare" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Brand Identity</span>
+                        <h3 class="font-display text-2xl text-white">Auri Rose</h3>
+                        <p class="text-gray-300 text-sm mt-2">Luxury skincare packaging with gold foil branding</p>
+                    </div>
+                </div>
+
+                <!-- Project 3: Bhuri Billi Tea Packet -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/tea packet.png" alt="Bhuri Billi Street Chai Packaging" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Packaging Design</span>
+                        <h3 class="font-display text-2xl text-white">Bhuri Billi Street Chai</h3>
+                        <p class="text-gray-300 text-sm mt-2">Playful tea packaging with cat-themed branding</p>
+                    </div>
+                </div>
+
+                <!-- Project 4: Serenic Hunter Brochure -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/brochure cv.png" alt="Serenic Hunter Travel Brochure" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Print Design</span>
+                        <h3 class="font-display text-2xl text-white">Serenic Hunter</h3>
+                        <p class="text-gray-300 text-sm mt-2">Travel company brochure with scenic layouts</p>
+                    </div>
+                </div>
+
+                <!-- Project 5: Viyola Logo -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/logo viyola.png" alt="Viyola Logo Design" class="w-full h-auto object-cover bg-white">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Logo Design</span>
+                        <h3 class="font-display text-2xl text-white">Viyola</h3>
+                        <p class="text-gray-300 text-sm mt-2">Watercolor-inspired typography logo</p>
+                    </div>
+                </div>
+
+                <!-- Project 6: Bhuri Billi Paper Cup -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/paper cup 1.png" alt="Bhuri Billi Paper Cup Design" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Product Design</span>
+                        <h3 class="font-display text-2xl text-white">Bhuri Billi Cup</h3>
+                        <p class="text-gray-300 text-sm mt-2">Branded takeaway cup design</p>
+                    </div>
+                </div>
+
+                <!-- Project 7: Aurum Noir -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/ujn.png" alt="Aurum Noir Cosmetics" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Luxury Packaging</span>
+                        <h3 class="font-display text-2xl text-white">Velvet & Stone</h3>
+                        <p class="text-gray-300 text-sm mt-2">Dark luxury cosmetics line design</p>
+                    </div>
+                </div>
+
+                <!-- Project 8: Bhuri Billi Visiting Card -->
+                <div class="work-item reveal group relative overflow-hidden cursor-pointer hover-lift break-inside-avoid">
+                    <img src="/mnt/kimi/upload/visiting card.png" alt="Bhuri Billi Visiting Card" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 portfolio-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-design-gold text-xs tracking-wider uppercase mb-2">Print Design</span>
+                        <h3 class="font-display text-2xl text-white">Bhuri Billi Card</h3>
+                        <p class="text-gray-300 text-sm mt-2">Business card with playful illustrations</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-16 reveal">
+                <a href="#contact" class="inline-flex items-center gap-2 text-design-gold hover:text-design-pink transition-colors font-medium text-lg">
+                    Start Your Project 
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 lg:py-32 bg-design-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-design-gold/5 to-transparent"></div>
+
+        <div class="max-w-4xl mx-auto px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-design-gold text-sm tracking-[0.3em] uppercase font-medium">💲 Pricing</span>
+                <h2 class="font-display text-4xl md:text-5xl mt-4 mb-6">Simple & Clear</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Transparent pricing for quality design work. No hidden fees, no surprises.</p>
+            </div>
+
+            <div class="reveal bg-gradient-to-br from-design-gray to-black border border-design-gold/30 p-8 md:p-12 relative overflow-hidden group hover-lift">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-design-gold/10 transform rotate-45 translate-x-16 -translate-y-16"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+                    <div class="flex-1">
+                        <h3 class="font-display text-3xl text-white mb-2">Graphic Design Package</h3>
+                        <p class="text-design-pink text-sm tracking-wider uppercase mb-6">Perfect for small businesses & startups</p>
+
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-design-gold flex-shrink-0"></i>
+                                <span>Logo or brand visual design</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-design-gold flex-shrink-0"></i>
+                                <span>Packaging / banner / marketing creative</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-design-gold flex-shrink-0"></i>
+                                <span>Print-ready files & High-resolution formats</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check" class="w-5 h-5 text-design-gold flex-shrink-0"></i>
+                                <span>2 revision rounds included</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-col items-center md:items-end gap-4">
+                        <div class="text-center md:text-right">
+                            <span class="font-display text-6xl text-design-gold">$150</span>
+                            <p class="text-gray-500 text-sm mt-1">starting price</p>
+                        </div>
+                        <a href="#contact" class="px-8 py-3 bg-design-gold text-black font-semibold hover:bg-white transition-colors">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-gray-800 text-center">
+                    <p class="text-gray-400 text-sm italic">Custom projects are welcome—just reach out for a personalized quote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Me -->
+    <section class="py-24 bg-design-dark">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-design-pink text-sm tracking-[0.3em] uppercase font-medium">🤍 Why Work With Me</span>
+                    <h2 class="font-display text-4xl md:text-5xl mt-4 mb-8">Design that makes an impact</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-design-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="eye" class="w-6 h-6 text-design-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Thoughtful, detail-driven design</h4>
+                                <p class="text-gray-400">Every pixel has a purpose. I obsess over the details so you don't have to.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-design-pink/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="message-circle" class="w-6 h-6 text-design-pink"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Clear communication & timelines</h4>
+                                <p class="text-gray-400">No ghosting, no delays. Just reliable, professional collaboration.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-design-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="gem" class="w-6 h-6 text-design-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Modern, minimal, luxury-leaning aesthetics</h4>
+                                <p class="text-gray-400">Sophisticated design that elevates your brand above the noise.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-design-pink/10 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="target" class="w-6 h-6 text-design-pink"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg mb-1">Designs aligned with your brand goals</h4>
+                                <p class="text-gray-400">Strategy-first approach that drives real business results.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal relative">
+                    <div class="aspect-square bg-design-gray p-8 flex flex-col items-center justify-center text-center border border-gray-800">
+                        <i data-lucide="quote" class="w-12 h-12 text-design-gold mb-6"></i>
+                        <p class="font-display text-3xl text-white italic leading-relaxed mb-6">
+                            "I don't just design visuals—I design first impressions."
+                        </p>
+                        <div class="w-16 h-1 bg-gradient-to-r from-design-gold to-design-pink"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 bg-design-black relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-design-pink/5 to-transparent"></div>
+
+        <div class="max-w-4xl mx-auto px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-design-gold text-sm tracking-[0.3em] uppercase font-medium">📩 Let's Connect</span>
+                <h2 class="font-display text-4xl md:text-6xl mt-4 mb-6">Have a project in mind?</h2>
+                <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                    Let's create something meaningful together. I'm currently available for new projects.
+                </p>
+            </div>
+
+            <div class="reveal bg-design-dark border border-gray-800 p-8 md:p-12">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="font-display text-2xl text-white mb-6">Contact Info</h3>
+                        <div class="space-y-6">
+                            <a href="mailto:shrivastavrutul@gmail.com" class="flex items-center gap-4 group">
+                                <div class="w-12 h-12 bg-design-gold/10 flex items-center justify-center group-hover:bg-design-gold/20 transition-colors">
+                                    <i data-lucide="mail" class="w-6 h-6 text-design-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Email</p>
+                                    <p class="text-white group-hover:text-design-gold transition-colors">shrivastavrutul@gmail.com</p>
+                                </div>
+                            </a>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-design-pink/10 flex items-center justify-center">
+                                    <i data-lucide="instagram" class="w-6 h-6 text-design-pink"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">Instagram</p>
+                                    <p class="text-white">@yourhandle</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-design-gold/10 flex items-center justify-center">
+                                    <i data-lucide="linkedin" class="w-6 h-6 text-design-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-500">LinkedIn</p>
+                                    <p class="text-white">@yourhandle</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display text-2xl text-white mb-6">Quick Message</h3>
+                        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you for your message! I will get back to you soon.');">
+                            <input type="text" placeholder="Your Name" class="w-full bg-black border border-gray-800 p-4 text-white placeholder-gray-600 focus:border-design-gold focus:outline-none transition-colors">
+                            <input type="email" placeholder="Your Email" class="w-full bg-black border border-gray-800 p-4 text-white placeholder-gray-600 focus:border-design-gold focus:outline-none transition-colors">
+                            <textarea placeholder="Tell me about your project..." rows="4" class="w-full bg-black border border-gray-800 p-4 text-white placeholder-gray-600 focus:border-design-gold focus:outline-none transition-colors resize-none"></textarea>
+                            <button type="submit" class="w-full py-4 bg-design-gold text-black font-semibold hover:bg-white transition-colors flex items-center justify-center gap-2 group">
+                                👉 Start a Project
+                                <i data-lucide="send" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-design-black border-t border-gray-900">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-display text-2xl text-white mb-1">
+                        <span class="text-design-gold">R</span>utul Shrivastav
+                    </p>
+                    <p class="text-gray-500 text-sm">shrivastavrutul@gmail.com</p>
+                </div>
+
+                <p class="text-gray-600 font-display italic text-center">
+                    Designed with intention. Crafted with clarity.
+                </p>
+
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 border border-gray-800 flex items-center justify-center hover:border-design-gold hover:text-design-gold transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 border border-gray-800 flex items-center justify-center hover:border-design-gold hover:text-design-gold transition-colors">
+                        <i data-lucide="linkedin" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 border border-gray-800 flex items-center justify-center hover:border-design-gold hover:text-design-gold transition-colors">
+                        <i data-lucide="dribbble" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-900 text-center text-gray-600 text-sm">
+                <p>&copy; 2025 Rutul Shrivastav. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-design-black/90', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-design-black/90', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        const magneticBtns = document.querySelectorAll('.magnetic-btn');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
